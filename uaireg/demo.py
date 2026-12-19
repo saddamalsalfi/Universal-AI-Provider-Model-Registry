@@ -2,7 +2,7 @@
 
 import secrets
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 
 from .core import Registry
 from .types import Error, require
@@ -28,7 +28,9 @@ def seed(r):
 
 
 def demo(storage="sqlite", language="en", panel=False, port=8787):
-    with TemporaryDirectory() as d:
+    # A system temp root may be an alias (e.g. /var on macOS). Resolve only
+    # that root, before creating the private demo; never follow profile links.
+    with TemporaryDirectory(dir=Path(gettempdir()).resolve(strict=True)) as d:
         master = secrets.token_bytes(32)
 
         def reopen():

@@ -108,7 +108,7 @@ def main():
     if not result.wasSuccessful() or result.skipped:
         print(detail.getvalue(), file=sys.stderr)
         return 1
-    assert result.testsRun >= (84 if full else 81)
+    assert result.testsRun >= (85 if full else 82)
     label = " + PHP + TypeScript + JVM + .NET + Chrome" if full else ""
     print(f"PASS: {result.testsRun} tests | SQLite + JSON | CLI + Python + REST{label}")
     return 0

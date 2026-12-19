@@ -1,6 +1,7 @@
 """Release metadata and checkout safety must work without local development files."""
 
 import json
+import os
 import re
 import tempfile
 import tomllib
@@ -9,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from uaireg import Error, __version__
+from uaireg.demo import demo
 from uaireg.storage import private
 
 
@@ -24,6 +26,20 @@ class DistributionTests(unittest.TestCase):
                 with self.assertRaisesRegex(Error, "PRIVATE_PATH_REQUIRED"):
                     private(root / "user-data")
             self.assertFalse((root / "user-data").exists())
+
+    def test_quick_start_uses_a_private_temporary_profile(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "real"
+            root.mkdir()
+            alias = root
+            if os.name != "nt":
+                alias = Path(tmp) / "alias"
+                alias.symlink_to(root, target_is_directory=True)
+            with patch.object(tempfile, "tempdir", str(alias)):
+                result = demo()
+            self.assertTrue(result["simulation"])
+            self.assertEqual(result["chat"]["output"], "Mock: Hello")
+            self.assertEqual(list(root.iterdir()), [])
 
     def test_public_readme_and_metadata(self):
         project = tomllib.loads(Path("pyproject.toml").read_text("utf-8"))["project"]

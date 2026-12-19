@@ -3,8 +3,8 @@
 ## 0.4.1 — Provider endpoint management
 
 - Added the English platform and integration guide, MIT licensing, author metadata, contribution templates and notices for third-party assets. Download archives now include the MIT license.
-- Keep private profile storage outside public source checkouts even when local design inputs are absent.
-
+- Kept private profile storage outside public source checkouts even when local design inputs are absent.
+- Fixed the quick-start demo on systems where the temporary folder is reached through an alias, without relaxing profile path checks.
 - Added persistent Edit endpoint, Reconfirm and Restore original actions for owner-approved compatible providers, with English and Arabic labels.
 - Existing accounts remain pinned. Optional explicit account move requires a replacement credential and a matching version, resets evidence, activations and estimates, and retains target IDs.
 - Added owner API/CLI methods, conflict handling, destination audit events and tests using simulated responses.

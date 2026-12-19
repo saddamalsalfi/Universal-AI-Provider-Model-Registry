@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-24.04, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +24,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check:sdk
       - run: uv run --no-sync ruff check uaireg tools tests examples/python
-      - run: uv run --no-sync python -m tools.verify
+      - name: Core acceptance tests
+        run: uv run --no-sync python -m tools.verify
+      - name: SDKs, integration kits and Chrome
+        if: runner.os == 'Linux'
+        run: uv run --no-sync python -m tools.verify --full
       - run: uv run --no-sync python -m tools.scan
       - run: uv run --no-sync python -m pip_audit --local --skip-editable --progress-spinner off
       - run: npm audit --audit-level=high
