@@ -1,5 +1,6 @@
 """Smart groups are computed locally and must never broaden check scope."""
 
+import base64
 import os
 import secrets
 import subprocess
@@ -187,7 +188,11 @@ class GroupTests(unittest.TestCase):
         self.assertEqual(api.put(route, json={"kind": "later", "enabled": "false"}).status_code, 422)
         self.assertEqual(api.delete("/v1/groups/auto.price.free").status_code, 403)
         self.assertEqual(self.r.select(scope("personal.later")), [target])
-        with patch.dict(os.environ, UAIREG_HOME=str(self.root / "cli")):
+        with patch.dict(
+            os.environ,
+            UAIREG_HOME=str(self.root / "cli"),
+            UAIREG_MASTER_KEY=base64.b64encode(self.master).decode(),
+        ):
             self.assertEqual(cli("init")[0], 0)
             self.assertEqual(
                 cli("connection", "add", "x", "--provider", "mock", "--key-stdin", secret="test-key")[
