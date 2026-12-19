@@ -1,0 +1,19 @@
+{
+  "name": "uaireg/client",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://github.com/saddamalsalfi/Universal-AI-Provider-Model-Registry",
+  "authors": [{"name": "Saddam Al-Slfi", "homepage": "https://github.com/saddamalsalfi"}],
+  "description": "UAIREG v1 server client",
+  "version": "0.1.0",
+  "require": {
+    "php": ">=8.2",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "UAIREG\\": "src/"
+    }
+  }
+}

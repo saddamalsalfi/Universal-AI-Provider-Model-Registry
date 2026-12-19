@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement to the registry, integrations or documentation
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the workflow without disclosing private details.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed behavior and alternatives
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How should we verify the result?
+      description: Include suggested acceptance criteria or simulated test cases.

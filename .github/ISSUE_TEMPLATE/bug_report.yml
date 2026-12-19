@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible defect using synthetic data
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For sensitive issues, follow the [security policy](https://github.com/saddamalsalfi/Universal-AI-Provider-Model-Registry/blob/main/SECURITY.md). Never submit credentials, databases or private prompts."
+  - type: input
+    id: version
+    attributes:
+      label: UAIREG version or commit
+      placeholder: "0.4.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Python version and storage engine
+      placeholder: "Windows 11, Python 3.14, SQLite"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Prefer the mock provider. Use placeholder names.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+      description: Include sanitized error codes only.
+    validations:
+      required: true

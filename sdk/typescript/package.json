@@ -1,0 +1,25 @@
+{
+  "name": "@uaireg/client",
+  "version": "0.1.0",
+  "description": "Server-side UAIREG v1 client",
+  "type": "module",
+  "license": "MIT",
+  "author": "Saddam Al-Slfi (https://github.com/saddamalsalfi)",
+  "repository": {"type": "git", "url": "git+https://github.com/saddamalsalfi/Universal-AI-Provider-Model-Registry.git", "directory": "sdk/typescript"},
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true
+}

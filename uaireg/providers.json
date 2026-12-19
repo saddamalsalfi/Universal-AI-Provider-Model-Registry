@@ -1,0 +1,987 @@
+[
+  {
+    "provider_id": "mock",
+    "name": "Local simulator",
+    "owner": "UAIREG",
+    "logo_text": "Local simulator",
+    "adapter": "mock",
+    "endpoint": "mock://local",
+    "hosting": "simulation",
+    "api_version": "default",
+    "auth": {
+      "type": "synthetic",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "mock://local/models",
+      "paging": "mock"
+    },
+    "connect": "metadata",
+    "probes": [
+      "chat",
+      "embeddings",
+      "vision"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": null,
+    "website": null,
+    "key_url": null,
+    "pricing_url": null,
+    "source": "UAIREG offline simulator",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "openai",
+    "name": "OpenAI",
+    "owner": "OpenAI",
+    "logo_text": "OpenAI",
+    "adapter": "openai",
+    "endpoint": "https://api.openai.com/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [
+      "project",
+      "organization"
+    ],
+    "discovery": {
+      "method": "GET",
+      "path": "/v1/models",
+      "paging": "models"
+    },
+    "connect": "metadata",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://platform.openai.com/docs/api-reference/models/list",
+    "website": "https://openai.com",
+    "key_url": "https://platform.openai.com/api-keys",
+    "pricing_url": "https://openai.com/api/pricing/",
+    "source": "https://platform.openai.com/docs/api-reference/models/list",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "gemini",
+    "name": "Gemini",
+    "owner": "Google",
+    "logo_text": "Gemini",
+    "adapter": "gemini",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "hosting": "remote",
+    "api_version": "v1beta",
+    "auth": {
+      "type": "x-goog-api-key",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/v1beta/models",
+      "paging": "token"
+    },
+    "connect": "metadata",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://ai.google.dev/api/models",
+    "website": "https://ai.google.dev",
+    "key_url": "https://aistudio.google.com/apikey",
+    "pricing_url": "https://ai.google.dev/gemini-api/docs/pricing",
+    "source": "https://ai.google.dev/api/models",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "anthropic",
+    "name": "Claude",
+    "owner": "Anthropic",
+    "logo_text": "Claude",
+    "adapter": "anthropic",
+    "endpoint": "https://api.anthropic.com/v1",
+    "hosting": "remote",
+    "api_version": "2023-06-01",
+    "auth": {
+      "type": "x-api-key",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/v1/models",
+      "paging": "after_id"
+    },
+    "connect": "metadata",
+    "probes": [
+      "chat"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://platform.claude.com/docs/en/api/models/list",
+    "website": "https://anthropic.com",
+    "key_url": "https://platform.claude.com/settings/keys",
+    "pricing_url": "https://claude.com/pricing",
+    "source": "https://platform.claude.com/docs/en/api/models/list",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "ollama",
+    "name": "Ollama",
+    "owner": "Ollama",
+    "logo_text": "Ollama",
+    "adapter": "ollama",
+    "endpoint": "http://127.0.0.1:11434/api",
+    "hosting": "local",
+    "api_version": "default",
+    "auth": {
+      "type": "none",
+      "fields": []
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/api/tags",
+      "paging": "tags"
+    },
+    "connect": "metadata",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://docs.ollama.com/api/tags",
+    "website": "https://ollama.com",
+    "key_url": null,
+    "pricing_url": null,
+    "source": "https://docs.ollama.com/api/tags",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "compatible",
+    "name": "OpenAI compatible",
+    "owner": "Configured host",
+    "logo_text": "OpenAI compatible",
+    "adapter": "compatible",
+    "endpoint": null,
+    "hosting": "remote",
+    "api_version": "default",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [
+      "endpoint"
+    ],
+    "discovery": {
+      "method": "GET",
+      "path": "/models",
+      "paging": "list"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://platform.openai.com/docs/api-reference/models/list",
+    "website": null,
+    "key_url": null,
+    "pricing_url": null,
+    "source": "https://platform.openai.com/docs/api-reference/models/list",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "azure",
+    "name": "Azure OpenAI",
+    "owner": "Microsoft",
+    "logo_text": "Azure OpenAI",
+    "adapter": "compatible",
+    "endpoint": "https://{resource}.openai.azure.com/openai/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "api-key",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [
+      "resource"
+    ],
+    "discovery": {
+      "method": null,
+      "path": null,
+      "paging": "manual"
+    },
+    "connect": "inference",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle",
+    "website": "https://azure.microsoft.com",
+    "key_url": "https://portal.azure.com",
+    "pricing_url": "https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/",
+    "source": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "bedrock",
+    "name": "Amazon Bedrock",
+    "owner": "AWS",
+    "logo_text": "Amazon Bedrock",
+    "adapter": "bedrock",
+    "endpoint": "https://bedrock.{region}.amazonaws.com",
+    "hosting": "remote",
+    "api_version": "default",
+    "auth": {
+      "type": "aws",
+      "fields": []
+    },
+    "options": [
+      "region"
+    ],
+    "discovery": {
+      "method": "GET",
+      "path": "/foundation-models",
+      "paging": "foundation"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html",
+    "website": "https://aws.amazon.com/bedrock",
+    "key_url": "https://console.aws.amazon.com/iam/",
+    "pricing_url": "https://aws.amazon.com/bedrock/pricing/",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "vertex",
+    "name": "Vertex AI",
+    "owner": "Google Cloud",
+    "logo_text": "Vertex AI",
+    "adapter": "compatible",
+    "endpoint": "https://aiplatform.googleapis.com/v1/projects/{project}/locations/{region}/endpoints/openapi",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "adc",
+      "fields": []
+    },
+    "options": [
+      "project",
+      "region"
+    ],
+    "discovery": {
+      "method": null,
+      "path": null,
+      "paging": "manual"
+    },
+    "connect": "inference",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/start/openai",
+    "website": "https://cloud.google.com/vertex-ai",
+    "key_url": "https://console.cloud.google.com/iam-admin",
+    "pricing_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "source": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/start/openai",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "deepseek",
+    "name": "DeepSeek",
+    "owner": "DeepSeek",
+    "logo_text": "DeepSeek",
+    "adapter": "compatible",
+    "endpoint": "https://api.deepseek.com",
+    "hosting": "remote",
+    "api_version": "default",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/models",
+      "paging": "list"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://api-docs.deepseek.com/api/list-models",
+    "website": "https://deepseek.com",
+    "key_url": "https://platform.deepseek.com/api_keys",
+    "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing",
+    "source": "https://api-docs.deepseek.com/api/list-models",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "mistral",
+    "name": "Mistral",
+    "owner": "Mistral AI",
+    "logo_text": "Mistral",
+    "adapter": "compatible",
+    "endpoint": "https://api.mistral.ai/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/v1/models",
+      "paging": "list"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://docs.mistral.ai/api/endpoint/models",
+    "website": "https://mistral.ai",
+    "key_url": "https://console.mistral.ai/api-keys",
+    "pricing_url": "https://mistral.ai/pricing",
+    "source": "https://docs.mistral.ai/api/endpoint/models",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "cohere",
+    "name": "Cohere",
+    "owner": "Cohere",
+    "logo_text": "Cohere",
+    "adapter": "compatible",
+    "endpoint": "https://api.cohere.ai/compatibility/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": null,
+      "path": null,
+      "paging": "manual"
+    },
+    "connect": "inference",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://docs.cohere.com/docs/compatibility-api",
+    "website": "https://cohere.com",
+    "key_url": "https://dashboard.cohere.com/api-keys",
+    "pricing_url": "https://cohere.com/pricing",
+    "source": "https://docs.cohere.com/docs/compatibility-api",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "xai",
+    "name": "xAI",
+    "owner": "xAI",
+    "logo_text": "xAI",
+    "adapter": "compatible",
+    "endpoint": "https://api.x.ai/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/v1/models",
+      "paging": "list"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://docs.x.ai/developers/rest-api-reference/inference/models",
+    "website": "https://x.ai",
+    "key_url": "https://console.x.ai",
+    "pricing_url": "https://docs.x.ai/docs/models",
+    "source": "https://docs.x.ai/developers/rest-api-reference/inference/models",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "groq",
+    "name": "GroqCloud",
+    "owner": "Groq",
+    "logo_text": "GroqCloud",
+    "adapter": "compatible",
+    "endpoint": "https://api.groq.com/openai/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/openai/v1/models",
+      "paging": "list"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://console.groq.com/docs/openai",
+    "website": "https://groq.com",
+    "key_url": "https://console.groq.com/keys",
+    "pricing_url": "https://groq.com/pricing",
+    "source": "https://console.groq.com/docs/openai",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "openrouter",
+    "name": "OpenRouter",
+    "owner": "OpenRouter",
+    "logo_text": "OpenRouter",
+    "adapter": "compatible",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/api/v1/models",
+      "paging": "list"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://openrouter.ai/docs/api-reference/list-available-models",
+    "website": "https://openrouter.ai",
+    "key_url": "https://openrouter.ai/settings/keys",
+    "pricing_url": "https://openrouter.ai/models",
+    "source": "https://openrouter.ai/docs/api-reference/list-available-models",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "huggingface",
+    "name": "Inference Providers",
+    "owner": "Hugging Face",
+    "logo_text": "Inference Providers",
+    "adapter": "compatible",
+    "endpoint": "https://router.huggingface.co/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/v1/models",
+      "paging": "list"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://huggingface.co/docs/inference-providers/en/index",
+    "website": "https://huggingface.co",
+    "key_url": "https://huggingface.co/settings/tokens",
+    "pricing_url": "https://huggingface.co/docs/inference-providers/pricing",
+    "source": "https://huggingface.co/docs/inference-providers/en/index",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "qwen",
+    "name": "Qwen / Model Studio",
+    "owner": "Alibaba Cloud",
+    "logo_text": "Qwen / Model Studio",
+    "adapter": "compatible",
+    "endpoint": "https://{workspace}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [
+      "workspace"
+    ],
+    "discovery": {
+      "method": null,
+      "path": null,
+      "paging": "manual"
+    },
+    "connect": "inference",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope",
+    "website": "https://alibabacloud.com",
+    "key_url": "https://modelstudio.console.alibabacloud.com",
+    "pricing_url": "https://alibabacloud.com/help/en/model-studio/model-pricing",
+    "source": "https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "nvidia",
+    "name": "NVIDIA NIM",
+    "owner": "NVIDIA",
+    "logo_text": "NVIDIA NIM",
+    "adapter": "compatible",
+    "endpoint": "https://integrate.api.nvidia.com/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": null,
+      "path": null,
+      "paging": "manual"
+    },
+    "connect": "inference",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://docs.api.nvidia.com/nim/reference/llm-apis",
+    "website": "https://build.nvidia.com",
+    "key_url": "https://build.nvidia.com",
+    "pricing_url": "https://www.nvidia.com/en-us/ai-data-science/products/ai-enterprise/",
+    "source": "https://docs.api.nvidia.com/nim/reference/llm-apis",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "lmstudio",
+    "name": "LM Studio",
+    "owner": "LM Studio",
+    "logo_text": "LM Studio",
+    "adapter": "compatible",
+    "endpoint": "http://127.0.0.1:1234/v1",
+    "hosting": "local",
+    "api_version": "v1",
+    "auth": {
+      "type": "none",
+      "fields": []
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/v1/models",
+      "paging": "list"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat",
+      "embeddings"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://lmstudio.ai/docs/developer/openai-compat",
+    "website": "https://lmstudio.ai",
+    "key_url": null,
+    "pricing_url": null,
+    "source": "https://lmstudio.ai/docs/developer/openai-compat",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "togetherai",
+    "name": "Together AI",
+    "owner": "Together AI",
+    "logo_text": "Together AI",
+    "adapter": "compatible",
+    "endpoint": "https://api.together.ai/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/v1/models",
+      "paging": "list"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://docs.together.ai/docs/openai-api-compatibility",
+    "website": "https://docs.together.ai/docs/openai-api-compatibility",
+    "key_url": "https://api.together.ai/settings/api-keys",
+    "pricing_url": null,
+    "source": "https://docs.together.ai/docs/openai-api-compatibility",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "fireworks-ai",
+    "name": "Fireworks AI",
+    "owner": "Fireworks AI",
+    "logo_text": "Fireworks AI",
+    "adapter": "compatible",
+    "endpoint": "https://api.fireworks.ai/inference/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": null,
+      "path": null,
+      "paging": "manual"
+    },
+    "connect": "inference",
+    "probes": [
+      "chat"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://docs.fireworks.ai/tools-sdks/openai-compatibility",
+    "website": "https://docs.fireworks.ai/tools-sdks/openai-compatibility",
+    "key_url": "https://app.fireworks.ai/settings/users/api-keys",
+    "pricing_url": null,
+    "source": "https://docs.fireworks.ai/tools-sdks/openai-compatibility",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "perplexity",
+    "name": "Perplexity",
+    "owner": "Perplexity",
+    "logo_text": "Perplexity",
+    "adapter": "compatible",
+    "endpoint": "https://api.perplexity.ai",
+    "hosting": "remote",
+    "api_version": "default",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": null,
+      "path": null,
+      "paging": "manual"
+    },
+    "connect": "inference",
+    "probes": [
+      "chat"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://docs.perplexity.ai/guides/chat-completions-guide",
+    "website": "https://docs.perplexity.ai/guides/chat-completions-guide",
+    "key_url": "https://www.perplexity.ai/settings/api",
+    "pricing_url": null,
+    "source": "https://docs.perplexity.ai/guides/chat-completions-guide",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  },
+  {
+    "provider_id": "cerebras",
+    "name": "Cerebras",
+    "owner": "Cerebras",
+    "logo_text": "Cerebras",
+    "adapter": "compatible",
+    "endpoint": "https://api.cerebras.ai/v1",
+    "hosting": "remote",
+    "api_version": "v1",
+    "auth": {
+      "type": "bearer",
+      "fields": [
+        {
+          "id": "api_key",
+          "label": "API Key",
+          "input": "password",
+          "required": true,
+          "writeOnly": true,
+          "secret": true
+        }
+      ]
+    },
+    "options": [],
+    "discovery": {
+      "method": "GET",
+      "path": "/v1/models",
+      "paging": "list"
+    },
+    "connect": "provider_only",
+    "probes": [
+      "chat"
+    ],
+    "rate_limits": "account; respect Retry-After",
+    "errors": "http-v1",
+    "docs_url": "https://inference-docs.cerebras.ai/resources/openai",
+    "website": "https://inference-docs.cerebras.ai/resources/openai",
+    "key_url": "https://cloud.cerebras.ai/",
+    "pricing_url": null,
+    "source": "https://inference-docs.cerebras.ai/resources/openai",
+    "reviewed_at": "2026-12-18",
+    "schema_version": 1,
+    "min_adapter": "0.1.0"
+  }
+]

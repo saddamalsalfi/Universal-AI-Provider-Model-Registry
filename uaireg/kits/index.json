@@ -1,0 +1,258 @@
+[
+  {
+    "id": "rest",
+    "name": "REST API · Postman",
+    "tech": "HTTP",
+    "level": "contract",
+    "size": 5857,
+    "sha256": "4c381c17d4347db116b474b5e53e177bcea7faea7b7dda97e6f38e2847c49049"
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI SDK",
+    "tech": "Python",
+    "level": "client",
+    "size": 2429,
+    "sha256": "464462b749ac43873a420131792e0c88b04cb625cee935e22df21556c7821f68"
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "tech": "Python",
+    "level": "client",
+    "size": 2700,
+    "sha256": "487a9dda2eccf12f6409cc0414f45c52d00d4f21580d2f32ac1b22d49ae006ce"
+  },
+  {
+    "id": "django",
+    "name": "Django",
+    "tech": "Python",
+    "level": "bridge",
+    "size": 3094,
+    "sha256": "00613018cd34b9b30b77cc41426c51a3b1aaaec8c8bc220a28c8a533c4b623ab"
+  },
+  {
+    "id": "fastapi",
+    "name": "FastAPI",
+    "tech": "Python",
+    "level": "bridge",
+    "size": 3138,
+    "sha256": "daea074e16c8388289544233f018567a7997aa8b639b8b95cfcba6204905b79e"
+  },
+  {
+    "id": "flask",
+    "name": "Flask",
+    "tech": "Python",
+    "level": "bridge",
+    "size": 3059,
+    "sha256": "d3d73ee1cedd586f6bd6f0cd63b03171dd62ffd9a2809a118f0ed63497d2a6bd"
+  },
+  {
+    "id": "odoo",
+    "name": "Odoo",
+    "tech": "Python",
+    "level": "bridge",
+    "size": 3153,
+    "sha256": "2261ed19d2b0fb9cc29c7c0504362c6a2f1d88dd26b43cc2903c9d068776f186"
+  },
+  {
+    "id": "erpnext",
+    "name": "ERPNext · Frappe",
+    "tech": "Python",
+    "level": "bridge",
+    "size": 3045,
+    "sha256": "fa9d94a206b6320e13fd5e666181b8366f0c93fba3bee387c976a6b18dfd410f"
+  },
+  {
+    "id": "php",
+    "name": "PHP",
+    "tech": "PHP",
+    "level": "client",
+    "size": 3479,
+    "sha256": "4b864d0bf7b0ea7db791d977e5021ac808c0ca18999cf7454a41e67fa1d04fe7"
+  },
+  {
+    "id": "laravel",
+    "name": "Laravel",
+    "tech": "PHP",
+    "level": "bridge",
+    "size": 3937,
+    "sha256": "84cc6fa7577ed48fc4df3bbd4f453d18f6c7e4c2d7a4536b9d3ee11e392cf041"
+  },
+  {
+    "id": "wordpress",
+    "name": "WordPress",
+    "tech": "PHP",
+    "level": "bridge",
+    "size": 4304,
+    "sha256": "8191249ae511b89f4028a7261cc2383467446e0f623cb34a0fb499163cbdfb7d"
+  },
+  {
+    "id": "moodle",
+    "name": "Moodle",
+    "tech": "PHP",
+    "level": "bridge",
+    "size": 3900,
+    "sha256": "40d5b44e96735529d7d30602c0f252bbb87bd42c54f877df679dbe477fb583ea"
+  },
+  {
+    "id": "ojs",
+    "name": "OJS",
+    "tech": "PHP",
+    "level": "bridge",
+    "size": 3912,
+    "sha256": "34b1169a76d7b211e1ef79dd509d9f50b10b9b0e1f3a3daf2073435d444ef7cb"
+  },
+  {
+    "id": "symfony",
+    "name": "Symfony",
+    "tech": "PHP",
+    "level": "bridge",
+    "size": 3866,
+    "sha256": "56e0cca002431a3b0f3bc93c8965771ccad1d3f27de5777972c6aaf4f6ec7177"
+  },
+  {
+    "id": "node",
+    "name": "Node.js · TypeScript",
+    "tech": "Node.js",
+    "level": "client",
+    "size": 3849,
+    "sha256": "7b559cc262e1b1042df9a0cda4e4df38e96e71955746d64bf387a9ed8000c1b1"
+  },
+  {
+    "id": "express",
+    "name": "Express",
+    "tech": "Node.js",
+    "level": "bridge",
+    "size": 4217,
+    "sha256": "fa333bd4f5fbaaccfdad3c8839f23e6ed29a5e35bb6784ce4f317b3913149cbb"
+  },
+  {
+    "id": "next",
+    "name": "Next.js",
+    "tech": "Node.js",
+    "level": "bridge",
+    "size": 4284,
+    "sha256": "593632c85739965adfc9afd7e8dfcb6062ff1c271aab4cfedb462edbfc89a3ef"
+  },
+  {
+    "id": "nest",
+    "name": "NestJS",
+    "tech": "Node.js",
+    "level": "bridge",
+    "size": 4197,
+    "sha256": "41f99422c6f7c10822b6ca45b4e76c4d6ee04ecc7489c98e018c236a9e7335cd"
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "tech": "JVM",
+    "level": "client",
+    "size": 3122,
+    "sha256": "72d026d9c90c5d0124b82b302ff0397b98ffd7a1ed443366f67e0f4826af3751"
+  },
+  {
+    "id": "spring",
+    "name": "Spring Boot",
+    "tech": "JVM",
+    "level": "bridge",
+    "size": 3520,
+    "sha256": "8baa8d1c10f948b55510fddc96bc4d7f71c2120910508333ddc217f166931089"
+  },
+  {
+    "id": "kotlin",
+    "name": "Kotlin · JVM",
+    "tech": "JVM",
+    "level": "bridge",
+    "size": 3475,
+    "sha256": "0a8ef51fb6238c6ee4ddf055b3bedbaeebf0b986afc515e3c318f327111426d8"
+  },
+  {
+    "id": "dotnet",
+    "name": ".NET",
+    "tech": "C#",
+    "level": "client",
+    "size": 2942,
+    "sha256": "b044409fe8371ed32474536df151729b67e579c824dae24bd81bc7a97729c901"
+  },
+  {
+    "id": "aspnet",
+    "name": "ASP.NET Core",
+    "tech": "C#",
+    "level": "bridge",
+    "size": 3290,
+    "sha256": "d19f5866b936fe0c07da1445586cb1ff1413338450f1a0b0db1812c95a504052"
+  },
+  {
+    "id": "go",
+    "name": "Go",
+    "tech": "Go",
+    "level": "bridge",
+    "size": 2633,
+    "sha256": "3cb1826be3a3359cf3146de4d41a3b15742263bcb42adce5b769b6d215c24052"
+  },
+  {
+    "id": "ruby",
+    "name": "Ruby · Rails",
+    "tech": "Ruby",
+    "level": "bridge",
+    "size": 2399,
+    "sha256": "8ead4eba81af58052dfcdaade947daf8b331ea46244ebfe19b9abbdf83d67e32"
+  },
+  {
+    "id": "powershell",
+    "name": "PowerShell",
+    "tech": "PowerShell",
+    "level": "bridge",
+    "size": 2384,
+    "sha256": "1eef51962dce8400b2165e8cbda0e2e110b334156a67b7ede667824f0b4c58e3"
+  },
+  {
+    "id": "apex",
+    "name": "Oracle APEX",
+    "tech": "PL/SQL",
+    "level": "bridge",
+    "size": 2570,
+    "sha256": "57cdb5fa188ad26b81c82aa2c7a86fa1afd005dd59e775985fb838c22294f896"
+  },
+  {
+    "id": "android",
+    "name": "Android",
+    "tech": "Host API",
+    "level": "host",
+    "size": 2193,
+    "sha256": "575af3683a59722c3c1d0b760be6e13ecbafcac69ec729fe0044d1a0a292632f"
+  },
+  {
+    "id": "ios",
+    "name": "iOS",
+    "tech": "Host API",
+    "level": "host",
+    "size": 2218,
+    "sha256": "10d833a951fcd9a6170a559c578ce44f8e71429f2ac1482d24dddc049f10ddc8"
+  },
+  {
+    "id": "flutter",
+    "name": "Flutter",
+    "tech": "Host API",
+    "level": "host",
+    "size": 2224,
+    "sha256": "459446e30cb12ac5122e00460cf39d7ced01c178ff6d83574560ae630d9e71a5"
+  },
+  {
+    "id": "react-native",
+    "name": "React Native",
+    "tech": "Host API",
+    "level": "host",
+    "size": 2146,
+    "sha256": "68800f33f93cf1e6ef6845affe397e52a88c19d3412b33198a7da1b6e2f25a4f"
+  },
+  {
+    "id": "browser",
+    "name": "Browser",
+    "tech": "Host API",
+    "level": "host",
+    "size": 2143,
+    "sha256": "a39a4237a2e39ca9aa60e720a14b9b3141730ea67d3b48eea22fe4a72ceea974"
+  }
+]

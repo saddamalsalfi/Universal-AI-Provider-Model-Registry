@@ -1,0 +1,13 @@
+{
+  "revision": 0,
+  "changes": [
+    {
+      "target_id": "t01",
+      "operation": "chat",
+      "enabled": true,
+      "app": "portal",
+      "channel": "chat",
+      "default": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "target_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+      "title": "Target Id",
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "chat",
+        "text",
+        "embeddings",
+        "vision",
+        "image",
+        "audio",
+        "transcription",
+        "video",
+        "stream",
+        "tools",
+        "structured",
+        "search",
+        "files",
+        "reasoning",
+        "fine_tuning"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "output": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      ],
+      "title": "Output"
+    },
+    "trace_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+      "title": "Trace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "target_id",
+    "operation",
+    "output",
+    "trace_id"
+  ],
+  "title": "RuntimeResult",
+  "type": "object"
+}

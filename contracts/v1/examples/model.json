@@ -1,0 +1,7 @@
+{
+  "channel": "chat",
+  "operation": "chat",
+  "model": "demo-chat",
+  "target_id": "t01",
+  "default": true
+}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use UAIREG in your research, please cite this software."
+type: software
+title: "UAIREG: Universal AI Provider & Model Registry"
+version: "0.4.1"
+authors:
+  - given-names: "Saddam"
+    family-names: "Al-Slfi"
+    website: "https://github.com/saddamalsalfi"
+repository-code: "https://github.com/saddamalsalfi/Universal-AI-Provider-Model-Registry"
+url: "https://github.com/saddamalsalfi/Universal-AI-Provider-Model-Registry"
+license: MIT
+keywords:
+  - model registry
+  - AI gateway
+  - API integration
+  - multilingual administration

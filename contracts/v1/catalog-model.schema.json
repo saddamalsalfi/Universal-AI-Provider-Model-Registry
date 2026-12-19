@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "provider_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+      "title": "Provider Id",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "display_name": {
+      "title": "Display Name",
+      "type": "string"
+    },
+    "canonical_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Canonical Id"
+    },
+    "family": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Family"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "operation": {
+      "anyOf": [
+        {
+          "enum": [
+            "chat",
+            "text",
+            "embeddings",
+            "vision",
+            "image",
+            "audio",
+            "transcription",
+            "video",
+            "stream",
+            "tools",
+            "structured",
+            "search",
+            "files",
+            "reasoning",
+            "fine_tuning"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "type": "string"
+        }
+      ],
+      "title": "Operation"
+    },
+    "kind": {
+      "title": "Kind",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "outputs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Outputs",
+      "type": "array"
+    },
+    "context": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Context"
+    },
+    "input_limit": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Input Limit"
+    },
+    "output_limit": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Output Limit"
+    },
+    "capabilities": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Capabilities",
+      "type": "object"
+    },
+    "cost": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "description": "Public USD estimates per million tokens. Not an account price or spending authorization.",
+      "title": "Cost",
+      "type": "object"
+    },
+    "release_date": {
+      "title": "Release Date",
+      "type": "string"
+    },
+    "updated": {
+      "title": "Updated",
+      "type": "string"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Status"
+    },
+    "selectable": {
+      "title": "Selectable",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "provider_id",
+    "model",
+    "display_name",
+    "canonical_id",
+    "family",
+    "description",
+    "operation",
+    "kind",
+    "inputs",
+    "outputs",
+    "context",
+    "input_limit",
+    "output_limit",
+    "capabilities",
+    "cost",
+    "release_date",
+    "updated",
+    "status",
+    "selectable"
+  ],
+  "title": "CatalogModel",
+  "type": "object"
+}

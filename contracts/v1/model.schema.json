@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "target_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+      "title": "Target Id",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "chat",
+        "text",
+        "embeddings",
+        "vision",
+        "image",
+        "audio",
+        "transcription",
+        "video",
+        "stream",
+        "tools",
+        "structured",
+        "search",
+        "files",
+        "reasoning",
+        "fine_tuning"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "system",
+        "chat"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "default": {
+      "type": "boolean",
+      "title": "Default"
+    }
+  },
+  "required": [
+    "target_id",
+    "model",
+    "operation",
+    "channel",
+    "default"
+  ],
+  "title": "RuntimeModel",
+  "type": "object"
+}

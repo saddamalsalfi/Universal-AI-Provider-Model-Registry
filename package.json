@@ -1,0 +1,18 @@
+{
+  "name": "uaireg-workspace",
+  "version": "0.4.1",
+  "private": true,
+  "license": "MIT",
+  "author": "Saddam Al-Slfi (https://github.com/saddamalsalfi)",
+  "repository": {"type": "git", "url": "git+https://github.com/saddamalsalfi/Universal-AI-Provider-Model-Registry.git"},
+  "scripts": {
+    "test:panel": "node tests/panel.mjs",
+    "check:sdk": "tsc -p sdk/typescript"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0",
+    "prettier": "^3.10.3",
+    "swagger-ui-dist": "5.36.0",
+    "typescript": "^5.9.3"
+  }
+}

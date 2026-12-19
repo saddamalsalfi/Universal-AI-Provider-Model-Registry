@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Auth": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "bearer",
+            "api-key",
+            "x-api-key",
+            "x-goog-api-key",
+            "synthetic",
+            "aws",
+            "adc",
+            "none",
+            "unconfigured"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/AuthField"
+          },
+          "maxItems": 1,
+          "title": "Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "fields"
+      ],
+      "title": "Auth",
+      "type": "object"
+    },
+    "AuthField": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": "api_key",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "input": {
+          "const": "password",
+          "title": "Input",
+          "type": "string"
+        },
+        "required": {
+          "const": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "writeOnly": {
+          "const": true,
+          "title": "Writeonly",
+          "type": "boolean"
+        },
+        "secret": {
+          "const": true,
+          "title": "Secret",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "input",
+        "required",
+        "writeOnly",
+        "secret"
+      ],
+      "title": "AuthField",
+      "type": "object"
+    },
+    "DiscoveryInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "anyOf": [
+            {
+              "const": "GET",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Path"
+        },
+        "paging": {
+          "enum": [
+            "mock",
+            "manual",
+            "after_id",
+            "token",
+            "tags",
+            "foundation",
+            "models",
+            "list"
+          ],
+          "title": "Paging",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "path",
+        "paging"
+      ],
+      "title": "DiscoveryInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "provider_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+      "title": "Provider Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "owner": {
+      "title": "Owner",
+      "type": "string"
+    },
+    "logo_text": {
+      "title": "Logo Text",
+      "type": "string"
+    },
+    "adapter": {
+      "enum": [
+        "mock",
+        "openai",
+        "gemini",
+        "anthropic",
+        "compatible",
+        "ollama",
+        "bedrock",
+        "catalog"
+      ],
+      "title": "Adapter",
+      "type": "string"
+    },
+    "endpoint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Endpoint"
+    },
+    "hosting": {
+      "enum": [
+        "simulation",
+        "local",
+        "remote"
+      ],
+      "title": "Hosting",
+      "type": "string"
+    },
+    "api_version": {
+      "title": "Api Version",
+      "type": "string"
+    },
+    "auth": {
+      "$ref": "#/$defs/Auth"
+    },
+    "options": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+        "type": "string"
+      },
+      "title": "Options",
+      "type": "array"
+    },
+    "discovery": {
+      "$ref": "#/$defs/DiscoveryInfo"
+    },
+    "connect": {
+      "enum": [
+        "metadata",
+        "provider_only",
+        "inference",
+        "unconfigured"
+      ],
+      "title": "Connect",
+      "type": "string"
+    },
+    "probes": {
+      "items": {
+        "enum": [
+          "chat",
+          "text",
+          "embeddings",
+          "vision",
+          "image",
+          "audio",
+          "transcription",
+          "video",
+          "stream",
+          "tools",
+          "structured",
+          "search",
+          "files",
+          "reasoning",
+          "fine_tuning"
+        ],
+        "type": "string"
+      },
+      "title": "Probes",
+      "type": "array"
+    },
+    "rate_limits": {
+      "title": "Rate Limits",
+      "type": "string"
+    },
+    "errors": {
+      "title": "Errors",
+      "type": "string"
+    },
+    "docs_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Docs Url"
+    },
+    "website": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Website"
+    },
+    "key_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Key Url"
+    },
+    "pricing_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Pricing Url"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "reviewed_at": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reviewed At"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "min_adapter": {
+      "title": "Min Adapter",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider_id",
+    "name",
+    "owner",
+    "logo_text",
+    "adapter",
+    "endpoint",
+    "hosting",
+    "api_version",
+    "auth",
+    "options",
+    "discovery",
+    "connect",
+    "probes",
+    "rate_limits",
+    "errors",
+    "docs_url",
+    "website",
+    "key_url",
+    "pricing_url",
+    "source",
+    "reviewed_at",
+    "schema_version",
+    "min_adapter"
+  ],
+  "title": "Provider",
+  "type": "object"
+}

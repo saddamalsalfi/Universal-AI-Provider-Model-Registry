@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "All": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "all",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "All",
+      "type": "object"
+    },
+    "Group": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "group",
+          "title": "Type",
+          "type": "string"
+        },
+        "group_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+                "type": "string"
+              },
+              "maxItems": 5000,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected"
+        }
+      },
+      "required": [
+        "type",
+        "group_id"
+      ],
+      "title": "Group",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_requests": {
+          "default": 100,
+          "exclusiveMinimum": 0,
+          "maximum": 10000,
+          "title": "Max Requests",
+          "type": "integer"
+        },
+        "budget_usd": {
+          "anyOf": [
+            {
+              "maximum": 10000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": "0",
+          "title": "Budget Usd"
+        },
+        "concurrency": {
+          "default": 1,
+          "maximum": 16,
+          "minimum": 1,
+          "title": "Concurrency",
+          "type": "integer"
+        },
+        "max_tokens": {
+          "default": 16,
+          "maximum": 512,
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "timeout": {
+          "default": 15,
+          "maximum": 60,
+          "minimum": 1,
+          "title": "Timeout",
+          "type": "integer"
+        },
+        "max_media": {
+          "default": 0,
+          "maximum": 8,
+          "minimum": 0,
+          "title": "Max Media",
+          "type": "integer"
+        }
+      },
+      "title": "Limits",
+      "type": "object"
+    },
+    "Model": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "model",
+          "title": "Type",
+          "type": "string"
+        },
+        "target_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "target_id"
+      ],
+      "title": "Model",
+      "type": "object"
+    },
+    "ProbeApproval": {
+      "additionalProperties": false,
+      "description": "Positive owner estimate for one frozen usability probe, never a policy edit.",
+      "properties": {
+        "plan_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "estimate_usd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "maximum": 10000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Estimate Usd"
+        }
+      },
+      "required": [
+        "plan_id",
+        "estimate_usd"
+      ],
+      "title": "ProbeApproval",
+      "type": "object"
+    },
+    "Selected": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "selected",
+          "title": "Type",
+          "type": "string"
+        },
+        "target_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+            "type": "string"
+          },
+          "maxItems": 5000,
+          "minItems": 1,
+          "title": "Target Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "target_ids"
+      ],
+      "title": "Selected",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "enum": [
+        "connect",
+        "use",
+        "both"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "scope": {
+      "discriminator": {
+        "mapping": {
+          "all": "#/$defs/All",
+          "group": "#/$defs/Group",
+          "model": "#/$defs/Model",
+          "selected": "#/$defs/Selected"
+        },
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/All"
+        },
+        {
+          "$ref": "#/$defs/Group"
+        },
+        {
+          "$ref": "#/$defs/Selected"
+        },
+        {
+          "$ref": "#/$defs/Model"
+        }
+      ],
+      "title": "Scope"
+    },
+    "operation": {
+      "anyOf": [
+        {
+          "enum": [
+            "chat",
+            "text",
+            "embeddings",
+            "vision",
+            "image",
+            "audio",
+            "transcription",
+            "video",
+            "stream",
+            "tools",
+            "structured",
+            "search",
+            "files",
+            "reasoning",
+            "fine_tuning"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "auto",
+          "type": "string"
+        }
+      ],
+      "default": "auto",
+      "title": "Operation"
+    },
+    "limits": {
+      "$ref": "#/$defs/Limits"
+    },
+    "approval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProbeApproval"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "dry_run": {
+      "default": false,
+      "title": "Dry Run",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "mode",
+    "scope"
+  ],
+  "title": "Check",
+  "type": "object"
+}

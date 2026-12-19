@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "app": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+          "title": "App",
+          "type": "string"
+        },
+        "target_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "chat",
+            "text",
+            "embeddings",
+            "vision",
+            "image",
+            "audio",
+            "transcription",
+            "video",
+            "stream",
+            "tools",
+            "structured",
+            "search",
+            "files",
+            "reasoning",
+            "fine_tuning"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "chat",
+            "system",
+            "both"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "default": {
+          "type": "boolean",
+          "default": false,
+          "title": "Default"
+        }
+      },
+      "required": [
+        "app",
+        "target_id",
+        "operation",
+        "channel",
+        "enabled"
+      ],
+      "title": "Change",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "changes": {
+      "items": {
+        "$ref": "#/$defs/Change"
+      },
+      "maxItems": 5000,
+      "minItems": 1,
+      "title": "Changes",
+      "type": "array"
+    },
+    "dry_run": {
+      "default": false,
+      "title": "Dry Run",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "revision",
+    "changes"
+  ],
+  "title": "Save",
+  "type": "object"
+}

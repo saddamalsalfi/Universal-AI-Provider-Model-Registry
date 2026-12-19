@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.gz binary
+*.zip binary
+*.jar binary
+*.whl binary
+*.nupkg binary
+*.tgz binary
+uaireg/swagger/swagger-ui*.js linguist-vendored
+uaireg/swagger/swagger-ui*.css linguist-vendored
+uaireg/kits/** linguist-generated
+contracts/v1/*.json linguist-generated
+uv.lock linguist-generated
+package-lock.json linguist-generated

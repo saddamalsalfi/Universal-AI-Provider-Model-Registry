@@ -1,0 +1,38 @@
+{
+  "canonical_id": null,
+  "capabilities": {
+    "attachment": true,
+    "open_weights": false,
+    "reasoning": true,
+    "structured_output": true,
+    "temperature": true,
+    "tool_call": true
+  },
+  "context": 400000,
+  "cost": {
+    "cache_read": 0.175,
+    "cache_write": null,
+    "input": 1.75,
+    "output": 14
+  },
+  "description": "Reliable GPT generation for broad coding, writing, and tool-assisted product work",
+  "display_name": "GPT-5.2",
+  "family": "gpt",
+  "input_limit": 272000,
+  "inputs": [
+    "text",
+    "image"
+  ],
+  "kind": "chat",
+  "model": "gpt-5.2",
+  "operation": "chat",
+  "output_limit": 128000,
+  "outputs": [
+    "text"
+  ],
+  "provider_id": "openai",
+  "release_date": "2025-12-11",
+  "selectable": true,
+  "status": null,
+  "updated": "2025-12-11"
+}

@@ -1,0 +1,17 @@
+{
+  "mode": "both",
+  "scope": {
+    "type": "selected",
+    "target_ids": [
+      "t01",
+      "t03"
+    ]
+  },
+  "operation": "chat",
+  "limits": {
+    "max_requests": 6,
+    "budget_usd": "0.10",
+    "concurrency": 2
+  },
+  "dry_run": false
+}

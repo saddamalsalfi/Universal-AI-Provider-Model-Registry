@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UAIREG · Model registry</title>
+    <link rel="icon" href="/panel/mark.svg" />
+    <link rel="stylesheet" href="/panel/style.css" />
+    <link rel="stylesheet" href="/panel/catalog.css" />
+    <link rel="stylesheet" href="/panel/groups.css" />
+    <link rel="stylesheet" href="/panel/integrations.css" />
+    <script type="module" src="/panel/main.js"></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <img src="/panel/mark.svg" alt="" width="32" height="32" />UAIREG
+      </div>
+      <div id="space"></div>
+      <nav id="nav"></nav>
+      <footer><span>UAIREG</span> v0.4.1</footer>
+    </aside>
+    <div class="shell">
+      <header>
+        <div id="crumb"></div>
+        <div class="actions">
+          <span id="env"></span><button id="lang" type="button">العربية</button
+          ><button id="exit" hidden></button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <dialog id="dialog" aria-labelledby="heading"></dialog>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "target_id": "t01",
+  "operation": "chat",
+  "output": "Mock: Hello",
+  "trace_id": "tr_01"
+}

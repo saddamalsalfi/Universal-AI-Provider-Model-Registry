@@ -1,0 +1,47 @@
+{
+  "provider_id": "openai",
+  "name": "OpenAI",
+  "owner": "OpenAI",
+  "logo_text": "OpenAI",
+  "adapter": "openai",
+  "endpoint": "https://api.openai.com/v1",
+  "hosting": "remote",
+  "api_version": "v1",
+  "auth": {
+    "type": "bearer",
+    "fields": [
+      {
+        "id": "api_key",
+        "label": "API Key",
+        "input": "password",
+        "required": true,
+        "writeOnly": true,
+        "secret": true
+      }
+    ]
+  },
+  "options": [
+    "project",
+    "organization"
+  ],
+  "discovery": {
+    "method": "GET",
+    "path": "/v1/models",
+    "paging": "models"
+  },
+  "connect": "metadata",
+  "probes": [
+    "chat",
+    "embeddings"
+  ],
+  "rate_limits": "account; respect Retry-After",
+  "errors": "http-v1",
+  "docs_url": "https://platform.openai.com/docs/api-reference/models/list",
+  "website": "https://openai.com",
+  "key_url": "https://platform.openai.com/api-keys",
+  "pricing_url": "https://openai.com/api/pricing/",
+  "source": "https://platform.openai.com/docs/api-reference/models/list",
+  "reviewed_at": "2026-12-18",
+  "schema_version": 1,
+  "min_adapter": "0.1.0"
+}

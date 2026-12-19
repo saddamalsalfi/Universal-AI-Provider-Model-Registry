@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "app": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+      "title": "App",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "system",
+        "chat"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "operation": {
+      "default": "chat",
+      "enum": [
+        "chat",
+        "text",
+        "embeddings",
+        "vision",
+        "image",
+        "audio",
+        "transcription",
+        "video",
+        "stream",
+        "tools",
+        "structured",
+        "search",
+        "files",
+        "reasoning",
+        "fine_tuning"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "text": {
+      "maxLength": 8192,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "target_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Id"
+    },
+    "stream": {
+      "default": false,
+      "title": "Stream",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "app",
+    "channel",
+    "text"
+  ],
+  "title": "Invoke",
+  "type": "object"
+}
